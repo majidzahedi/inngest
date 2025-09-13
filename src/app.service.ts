@@ -14,12 +14,12 @@ export class AppService {
     await this.ingest.send({
       name: 'notification/sms.property_created',
       data: {
-        content: '',
-        credentials: { apiKey: '' },
-        phonenumber: '',
-        provider: SMS_PROVIDERS.smsIr,
+        content: 'Hello world!',
+        credentials: { apiKey: 'some-api-key' },
+        phonenumber: '09399973965',
+        provider: SMS_PROVIDERS.kavenegar,
       },
-      id: `user::${nanoid()}:${nanoid()}`,
+      id: `user/${nanoid()}/property/${nanoid()}`,
       user: {
         agencyOwnerId: 'majidzahedi',
       },

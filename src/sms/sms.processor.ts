@@ -3,9 +3,12 @@ import {
   InngestFunction,
   InngestFunctionHandler,
 } from 'src/inngest/inngest.decorator';
+import { SmsProcessorService } from './sms-processor.service';
+import e from 'express';
 
 @Injectable()
 export class SmsProccessor {
+  constructor(private sms: SmsProcessorService) {}
   private logger = new Logger(SmsProccessor.name);
 
   @InngestFunction(
@@ -20,6 +23,11 @@ export class SmsProccessor {
   >[0]) {
     this.logger.debug('propertycreated', { event });
 
-    return { msg: 'hello' };
+    return await this.sms.processSms(
+      event.data.provider,
+      event.data.phonenumber,
+      event.data.content,
+      event.data.credentials,
+    );
   }
 }
